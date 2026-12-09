@@ -12,3 +12,4 @@ def test_system_info_data(login_page, systeminfo):
     for label in systeminfo.get_system_info_text():
         expect(systeminfo.page.get_by_text(label, exact=True)).to_contain_text(label)
      
+
