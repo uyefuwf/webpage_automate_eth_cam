@@ -1,5 +1,9 @@
-Base_URL= "http://192.168.8.65/"
-Username= "admin"
-Password= "Econsys@12345"
+import os
+
+Base_URL = os.getenv("url")
+Username= os.getenv("User")
+Password= os.getenv("pwd")
+
+
 new_name="raghav"
-fw_ver="14.0.26"
+fw_ver="14.0.29"

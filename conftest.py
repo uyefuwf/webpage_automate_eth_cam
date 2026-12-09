@@ -7,7 +7,31 @@ from pages.log_page import LOGPAGE
 from pages.firmware import FIRMWARE
 from pages.network_page import NETWORK
 
+import requests
+from config.config import Base_URL
 
+
+@pytest.fixture(scope="session", autouse=True)
+def webui_precondition():
+
+    print(f"\nChecking WebUI availability: {Base_URL}")
+
+    try:
+        response = requests.get(Base_URL, timeout=5)
+
+        if response.status_code >= 500:
+            pytest.exit(
+                f"WebUI server error: HTTP {response.status_code}",
+                returncode=1
+            )
+
+        print(f"WebUI is reachable. HTTP {response.status_code}")
+
+    except requests.RequestException as error:
+        pytest.exit(
+            f"WebUI is not reachable: {error}",
+            returncode=1
+        )
 
 
 @pytest.fixture
